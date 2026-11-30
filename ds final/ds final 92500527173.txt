@@ -1,0 +1,369 @@
+1>Chef Builds Stack
+Chef wants to implement a stack that follows the Last-In-First-Out (LIFO) principle using only two queues.
+Queues support operations such as push to back, pop or peek from front, size, and isEmpty.
+Chef needs to design a stack using only queue operations such that it behaves exactly like a normal stack.
+
+Class Description
+Chef will implement a class named 
+S
+t
+a
+c
+k
+U
+s
+i
+n
+g
+Q
+u
+e
+u
+e
+s
+StackUsingQueues.
+
+The class supports the following operations:
+
+p
+u
+s
+h
+(
+x
+)
+push(x)
+Pushes the element 
+x
+x onto the top of the stack.
+p
+o
+p
+(
+)
+pop()
+Removes and returns the top element of the stack.
+t
+o
+p
+(
+)
+top()
+Returns the top element of the stack without removing it.
+e
+m
+p
+t
+y
+(
+)
+empty()
+Returns true if the stack is empty, otherwise returns false.
+Constraints
+1
+≤
+T
+≤
+10
+5
+1≤T≤10 
+5
+  — number of test cases
+For each test case: At most 
+100
+100 operations will be performed.
+For each push operation: 
+1
+≤
+x
+≤
+10
+9
+1≤x≤10 
+9
+ 
+All 
+p
+o
+p
+(
+)
+pop() and 
+t
+o
+p
+(
+)
+top() operations are guaranteed to be valid.
+
+sulution--
+
+typedef struct {
+    
+    int *q1, *q2;
+    int s1, e1,
+    s2, e2;
+    
+} StackUsingQueues;
+
+
+
+StackUsingQueues* createStack() {
+    st->q1 = NULL;
+    st->q2 = NULL;
+    st->s1 = st->e1 =
+    st->s2 = st->e2 = 0;
+    return st;
+
+    
+}
+
+void push(StackUsingQueues* stackInstance, int elementValue) {
+    
+     st->q2 = realloc(st->q2,
+     sizeof(int) * (st->e2 + 1));
+    st->q2[st->e2++] = x;
+
+}
+
+int pop(StackUsingQueues* stackInstance) {
+    st->q2+1));
+    st->q2[st2->++]=x;
+    
+}
+
+int top(StackUsingQueues* stackInstance) {
+    
+}
+
+bool empty(StackUsingQueues* stackInstance) {
+    
+}
+
+
+
+
+
+2>Chef Builds Queue Using Stacks
+Chef wants to implement a queue that follows the First-In-First-Out (FIFO) principle using only two stacks.
+Stacks support operations such as push, pop, peek, size, and isEmpty.
+
+Chef needs to design a queue using only stack operations such that it behaves exactly like a normal queue and each operation runs in amortized 
+O
+(
+1
+)
+O(1) time.
+
+Class Description
+Chef will implement a class named 
+Q
+u
+e
+u
+e
+U
+s
+i
+n
+g
+S
+t
+a
+c
+k
+s
+QueueUsingStacks. The class supports the following operations:
+
+p
+u
+s
+h
+E
+l
+e
+m
+e
+n
+t
+(
+x
+)
+pushElement(x)
+Inserts the element 
+x
+x at the back of the queue.
+
+p
+o
+p
+E
+l
+e
+m
+e
+n
+t
+(
+)
+popElement()
+Removes and returns the front element of the queue.
+
+p
+e
+e
+k
+E
+l
+e
+m
+e
+n
+t
+(
+)
+peekElement()
+Returns the front element of the queue without removing it.
+
+i
+s
+E
+m
+p
+t
+y
+R
+e
+s
+u
+l
+t
+(
+)
+isEmptyResult()
+Returns true if the queue is empty, otherwise returns false.
+
+Constraints
+1
+≤
+T
+≤
+10
+5
+1≤T≤10 
+5
+ 
+1
+≤
+N
+≤
+2
+×
+10
+5
+1≤N≤2×10 
+5
+ 
+1
+≤
+x
+≤
+10
+9
+1≤x≤10 
+9
+ 
+The total number of operations across all test cases will not exceed 
+10
+6
+10 
+6
+ 
+All 
+p
+o
+p
+E
+l
+e
+m
+e
+n
+t
+(
+)
+popElement() and 
+p
+e
+e
+k
+E
+l
+e
+m
+e
+n
+t
+(
+)
+peekElement() operations are guaranteed to be valid
+
+solution---
+#include <stdlib.h>
+#include <stdbool.h>
+
+// typedef struct {
+//     int *inStack;
+//     int *outStack;
+//     int inTop;
+//     int outTop;
+// } QueueUsingStacks;
+
+// QueueUsingStacks* createQueue() {
+//     QueueUsingStacks* q = (QueueUsingStacks*)malloc(sizeof(QueueUsingStacks));
+//     q->inStack = NULL;
+//     q->outStack = NULL;
+//     q->inTop = -1;
+//     q->outTop = -1;
+//     return q;
+// }
+ 
+void pushElement(QueueUsingStacks* q, int x) {
+    q->inStack = (int*)realloc(
+        q->inStack, sizeof(int) * (q->inTop + 2)
+    );
+    q->inStack[++q->inTop] = x;
+}
+
+int popElement(QueueUsingStacks* q) {
+    if (q->outTop == -1) {
+        while (q->inTop != -1) {
+            q->outStack = (int*)realloc(
+                q->outStack, sizeof(int) * (q->outTop + 2)
+            );
+            q->outStack[++q->outTop] = q->inStack[q->inTop--];
+        }
+    }
+    return q->outStack[q->outTop--];
+}
+
+int peekElement(QueueUsingStacks* q) {
+    if (q->outTop == -1) {
+        while (q->inTop != -1) {
+            q->outStack = (int*)realloc(
+                q->outStack, sizeof(int) * (q->outTop + 2)
+            );
+            q->outStack[++q->outTop] = q->inStack[q->inTop--];
+        }
+    }
+    return q->outStack[q->outTop];
+}
+
+bool isEmptyResult(QueueUsingStacks* q) {
+    return q->inTop == -1 && q->outTop == -1;
+}
+
+
+
+
+
